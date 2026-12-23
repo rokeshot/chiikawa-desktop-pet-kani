@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>치이카와 데스크톱 파트너 (카니) · 무료 배포</title>
+  <style>
+    :root {
+      --bg: #f5d5d2;
+      --card: #fff9f8;
+      --ink: #4a3525;
+      --muted: #7a614d;
+      --border: #4a3525;
+      --win: #91dcf5;
+      --mac-m: #ffc7d1;
+      --mac-intel: #ffe0b8;
+      --accent: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 10px 0 rgba(74, 53, 37, 0.14);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #ffe3e8;
+      border: 2.5px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .hero {
+      width: 210px;
+      max-width: 68%;
+      height: auto;
+      display: block;
+      margin: 0 auto 18px;
+    }
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 4px 0 var(--border);
+      text-align: left;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--border); }
+    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--border); }
+    .btn-win { background: var(--win); }
+    .btn-mac-m { background: var(--mac-m); }
+    .btn-mac-i { background: var(--mac-intel); }
+    .btn-title { font-size: 16px; display: block; }
+    .btn-desc { font-size: 12px; font-weight: 600; opacity: 0.8; display: block; margin-top: 2px; }
+    .btn-arrow { font-size: 18px; flex-shrink: 0; }
+
+    .why-box {
+      background: #fff0f2;
+      border: 2px solid #e3b4bc;
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+    .why-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .why-text {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .guide-section {
+      background: #fff4f5;
+      border: 2.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: left;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .tab-btn.active {
+      background: #ffc7d1;
+      box-shadow: 0 2px 0 var(--border);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .step-card {
+      background: #fff;
+      border: 2px solid #e8c7cc;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .step-card:last-child { margin-bottom: 0; }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--border);
+      color: #fff;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 10px;
+    }
+
+    .ui-win {
+      background: #005a9e;
+      color: #fff;
+      border-radius: 10px;
+      padding: 14px 14px 12px;
+      font-size: 12px;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+    }
+    .ui-win-title { font-size: 14px; font-weight: 700; margin: 0 0 6px; }
+    .ui-win-body { font-size: 11.5px; opacity: 0.92; line-height: 1.45; margin: 0 0 8px; }
+    .ui-link-highlight {
+      display: inline-block;
+      color: #fff;
+      text-decoration: underline;
+      font-weight: 700;
+      padding: 2px 6px;
+      border: 2px solid #ffe885;
+      border-radius: 6px;
+      background: rgba(255, 232, 133, 0.18);
+    }
+    .ui-win-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+    .ui-win-btn {
+      background: rgba(255,255,255,0.16);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .ui-win-btn.target {
+      background: #ffe885;
+      color: #222;
+      border-color: #fff;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .ui-mac-dialog {
+      background: #f5f5f7;
+      color: #1d1d1f;
+      border: 1px solid #d2d2d7;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .ui-mac-dialog-title { font-weight: 700; font-size: 12.5px; margin-bottom: 4px; }
+    .ui-mac-dialog-sub { font-size: 11px; color: #6e6e73; margin-bottom: 10px; }
+    .ui-mac-btn-row { display: flex; justify-content: center; gap: 8px; }
+    .ui-mac-btn {
+      background: #007aff;
+      color: #fff;
+      border-radius: 6px;
+      padding: 4px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .ui-mac-settings {
+      background: #f5f5f7;
+      color: #1d1d1f;
+      border: 1px solid #d2d2d7;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+    }
+    .ui-mac-path { font-size: 11px; color: #6e6e73; margin-bottom: 8px; font-weight: 600; }
+    .ui-mac-row {
+      background: #fff;
+      border: 1px solid #e5e5ea;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ui-mac-open {
+      background: #e5e5ea;
+      color: #1d1d1f;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 11px;
+      border: 2px solid var(--accent);
+      white-space: nowrap;
+    }
+    .pill-hint {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--accent);
+      padding: 1px 6px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .footer {
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #5eaec9;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">✨ 무료 배포 · v1.2.37</span>
+    <h1>치이카와 데스크톱 파트너<br>카니</h1>
+    <p class="sub">사용 중인 PC 환경에 맞는 버튼을 눌러 바로 다운로드하세요.</p>
+    <img class="hero" src="./kani.png" alt="카니 데스크톱 파트너">
+
+    <div class="buttons">
+      <a class="btn btn-win" href="https://github.com/rokeshot/chiikawa-desktop-pet-kani/releases/download/v1.2.37-kani/Chiikawa-Desktop-Pet-1.2.37-Kani-Windows-x64.exe">
+        <span>
+          <span class="btn-title">💻 Windows용 다운로드</span>
+          <span class="btn-desc">Windows 10 / 11 (64비트 설치 파일 .exe)</span>
+        </span>
+        <span class="btn-arrow">↓</span>
+      </a>
+
+      <a class="btn btn-mac-m" href="https://github.com/rokeshot/chiikawa-desktop-pet-kani/releases/download/v1.2.37-kani/Chiikawa-Desktop-Pet-1.2.37-Kani-Mac-AppleSilicon.zip">
+        <span>
+          <span class="btn-title">🍎 Mac용 다운로드 (M칩)</span>
+          <span class="btn-desc">Apple Silicon · M1 / M2 / M3 / M4용 (.zip)</span>
+        </span>
+        <span class="btn-arrow">↓</span>
+      </a>
+
+      <a class="btn btn-mac-i" href="https://github.com/rokeshot/chiikawa-desktop-pet-kani/releases/download/v1.2.37-kani/Chiikawa-Desktop-Pet-1.2.37-Kani-Mac-Intel.zip">
+        <span>
+          <span class="btn-title">🍎 Mac용 다운로드 (인텔칩)</span>
+          <span class="btn-desc">Intel Mac용 (.zip)</span>
+        </span>
+        <span class="btn-arrow">↓</span>
+      </a>
+    </div>
+
+    <section class="why-box">
+      <h2 class="why-title">🛡️ 왜 실행할 때 보안 경고 창이 뜨나요?</h2>
+      <p class="why-text">
+        개인 개발자가 <strong>무료 배포</strong>를 위해 제작하여 유료 기업용 코드 서명 인증서(Microsoft 인증서 / Apple 유료 공증)가 등록되어 있지 않기 때문에 OS가 자동으로 확인 창을 띄우는 것입니다.<br>
+        <strong>바이러스나 악성코드가 아니며</strong>, 키보드·마우스 입력 내용은 저장되거나 외부로 전송되지 않습니다.
+      </p>
+    </section>
+
+    <section class="guide-section">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="win">💻 Windows 실행 방법</button>
+        <button type="button" class="tab-btn" data-tab="mac">🍎 Mac 실행 방법</button>
+      </div>
+
+      <div id="tab-win" class="tab-panel active">
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">1</span> 파란 창이 뜨면 「추가 정보」 클릭</div>
+          <p class="step-desc">설치 파일을 실행했을 때 아래 창이 뜨면 왼쪽의 <strong>추가 정보</strong> 글자를 눌러 주세요.</p>
+          <div class="ui-win">
+            <div class="ui-win-title">Windows의 PC 보호</div>
+            <div class="ui-win-body">Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</div>
+            <span class="ui-link-highlight">추가 정보</span> <span class="pill-hint">여기 클릭</span>
+            <div class="ui-win-actions">
+              <span class="ui-win-btn">실행 안 함</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">2</span> 「실행」 버튼 눌러 설치 완료</div>
+          <p class="step-desc">추가 정보를 누르면 나타나는 <strong>실행</strong> 버튼을 누르면 바로 설치됩니다.</p>
+          <div class="ui-win">
+            <div class="ui-win-title">Windows의 PC 보호</div>
+            <div class="ui-win-body">앱: Chiikawa-Desktop-Pet-1.2.37-Kani-Windows-x64.exe<br>게시자: 알 수 없는 게시자</div>
+            <div class="ui-win-actions">
+              <span class="ui-win-btn target">실행</span>
+              <span class="ui-win-btn">실행 안 함</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-mac" class="tab-panel">
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">1</span> 응용 프로그램 폴더로 옮긴 후 실행</div>
+          <p class="step-desc">압축을 풀고 <strong>Chiikawa Desktop Pet.app</strong>을 응용 프로그램 폴더에 넣은 뒤 열면 아래 경고 창이 뜹니다. 먼저 <strong>완료</strong>(또는 취소)를 눌러 닫아 주세요.</p>
+          <div class="ui-mac-dialog">
+            <div class="ui-mac-dialog-title">“Chiikawa Desktop Pet”을(를) 열 수 없음</div>
+            <div class="ui-mac-dialog-sub">Apple이 이 앱에 악성 소프트웨어가 있는지 확인할 수 없습니다.</div>
+            <div class="ui-mac-btn-row">
+              <span class="ui-mac-btn">완료</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">2</span> 시스템 설정 → 「그래도 열기」 클릭</div>
+          <p class="step-desc"><strong>시스템 설정 → 개인정보 보호 및 보안</strong> 아래쪽에서 <strong>그래도 열기</strong>를 누르면 이후부터는 바로 실행됩니다.</p>
+          <div class="ui-mac-settings">
+            <div class="ui-mac-path">⚙️ 시스템 설정 &gt; 개인정보 보호 및 보안 &gt; 보안</div>
+            <div class="ui-mac-row">
+              <span>“Chiikawa Desktop Pet”의 사용이 차단되었습니다.</span>
+              <span class="ui-mac-open">그래도 열기</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">3</span> 다른 앱 입력 반응 켜기 (선택)</div>
+          <p class="step-desc">앱 실행 후 안내 창이 뜨면 <strong>입력 모니터링</strong>에서 <strong>Chiikawa Desktop Pet</strong> 스위치를 켜 주세요. (다른 창에서 타이핑·클릭할 때도 카니가 반응합니다.)</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">@rokeshot</div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    function selectTab(id) {
+      buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+    }
+    buttons.forEach(b => b.addEventListener('click', () => selectTab(b.dataset.tab)));
+    if (/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) selectTab('mac');
+  </script>
+</body>
+</html>
