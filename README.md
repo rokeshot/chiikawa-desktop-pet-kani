@@ -1,15 +1,15 @@
-# 치이카와 데스크톱 파트너 (카니) · v1.2.37
+# 치이카와 데스크톱 파트너 (카니) · v1.2.39
 
 화면 위에서 키보드·마우스 입력에 반응하는 투명 데스크톱 펫 앱입니다.  
 사용 중인 PC 환경에 맞는 버튼을 눌러 바로 다운로드하세요!
 
 ### 📥 다운로드 (OS 선택)
 
-[![Windows용 다운로드](https://img.shields.io/badge/💻_Windows용_다운로드-64비트_설치파일(.exe)-0078D6?style=for-the-badge)](https://github.com/rokeshot/chiikawa-desktop-pet-kani/releases/download/v1.2.37-kani/Chiikawa-Desktop-Pet-1.2.37-Kani-Windows-x64.exe)
+[![Windows용 다운로드](https://img.shields.io/badge/💻_Windows용_다운로드-64비트_설치파일(.exe)-0078D6?style=for-the-badge)](https://github.com/rokeshot/chiikawa-desktop-pet-kani/releases/download/v1.2.39-kani/Chiikawa-Desktop-Pet-1.2.39-Kani-Windows-x64.exe)
 
-[![Mac M칩 다운로드](https://img.shields.io/badge/🍎_Mac용_다운로드-M1~M4_(Apple_Silicon)-222222?style=for-the-badge)](https://github.com/rokeshot/chiikawa-desktop-pet-kani/releases/download/v1.2.37-kani/Chiikawa-Desktop-Pet-1.2.37-Kani-Mac-AppleSilicon.zip)
+[![Mac M칩 다운로드](https://img.shields.io/badge/🍎_Mac용_다운로드-M1~M4_(Apple_Silicon)-222222?style=for-the-badge)](https://github.com/rokeshot/chiikawa-desktop-pet-kani/releases/download/v1.2.39-kani/Chiikawa-Desktop-Pet-1.2.39-Kani-Mac-AppleSilicon.zip)
 
-[![Mac 인텔칩 다운로드](https://img.shields.io/badge/🍎_Mac용_다운로드-Intel_칩-666666?style=for-the-badge)](https://github.com/rokeshot/chiikawa-desktop-pet-kani/releases/download/v1.2.37-kani/Chiikawa-Desktop-Pet-1.2.37-Kani-Mac-Intel.zip)
+[![Mac 인텔칩 다운로드](https://img.shields.io/badge/🍎_Mac용_다운로드-Intel_칩-666666?style=for-the-badge)](https://github.com/rokeshot/chiikawa-desktop-pet-kani/releases/download/v1.2.39-kani/Chiikawa-Desktop-Pet-1.2.39-Kani-Mac-Intel.zip)
 
 > 🌐 **이미지 포함 상세 안내 & 다운로드 페이지**: https://rokeshot.github.io/chiikawa-desktop-pet-kani/
 
